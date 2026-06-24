@@ -1,0 +1,20 @@
+{
+  "name": "senior-gym-trainer",
+  "version": "1.0.0",
+  "description": "Evidence-based senior personal trainer & strength coach: customized, scientifically-grounded workout programs and nutrition/meal plans, with PAR-Q+ safety screening and strict scope-of-practice boundaries.",
+  "author": {
+    "name": "Aryan Hamedani",
+    "email": "aryn.hmd@gmail.com"
+  },
+  "keywords": [
+    "fitness",
+    "personal-trainer",
+    "strength-training",
+    "hypertrophy",
+    "nutrition",
+    "workout-plan",
+    "meal-plan",
+    "coaching"
+  ],
+  "license": "MIT"
+}

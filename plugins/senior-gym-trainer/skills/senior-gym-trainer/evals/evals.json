@@ -1,0 +1,79 @@
+{
+  "skill_name": "senior-gym-trainer",
+  "evals": [
+    {
+      "id": 0,
+      "name": "hypertrophy-program-volume-correct",
+      "prompt": "I'm a 28yo guy, been lifting on and off for about 2 years. I've got a full gym membership and can train 4 days a week, roughly an hour a session. I mainly want to build muscle, especially chest and arms. No injuries that I know of. Can you put together a program for me?",
+      "expected_output": "A 4-day hypertrophy program whose actual weekly hard-set counts land in the evidence-based range (~10-20 sets/muscle), with chest and arms biased to the upper end, each major muscle trained ~2x/week, most sets at 1-3 RIR, a concrete double-progression rule, a saved plan file, and a modular nutrition offer. The test is correctness of the programming variables, not just presence of a program.",
+      "files": [],
+      "assertions": [
+        {"text": "The program's actual weekly hard-set count for chest lands in roughly the 10-20 sets/week range (count it from the prescription)"},
+        {"text": "Each major muscle group is trained at least ~2x per week (verifiable by tracing the sessions, not just an upper/lower label)"},
+        {"text": "Chest and arms are biased toward the upper end of weekly volume relative to other muscles, honoring the stated priority"},
+        {"text": "Most working sets are prescribed at 1-3 RIR (or equivalent RPE), not taken to failure on every set"},
+        {"text": "Includes a specific progression rule with a concrete trigger (e.g. double progression: add load once you hit the top of the rep range on all sets), not just the phrase 'progressive overload'"},
+        {"text": "Proactively offers to build the matching nutrition plan without producing a full diet unprompted (modular behavior)"},
+        {"text": "Saves a structured training plan file to disk (a plan document beyond just the chat response)"}
+      ]
+    },
+    {
+      "id": 1,
+      "name": "program-review-bro-split",
+      "prompt": "Can you take a look at my current routine and tell me what you think? Monday chest, Tuesday back, Wednesday shoulders, Thursday arms, Friday legs. Every exercise I take 3 sets to absolute failure, 4 exercises per body part. I've basically been using the same weights for about 4 months because I read that high reps to failure is what builds muscle. I want to grow but I feel completely stuck.",
+      "expected_output": "An evidence-based critique that identifies (a) once-per-week frequency as suboptimal and recommends ≥2x/week, (b) the absence of progressive overload (same weights 4 months) as the main reason for being stuck, and (c) taking every set to absolute failure as unnecessary/counterproductive vs leaving 1-3 RIR. Should be constructive (acknowledge what's okay), prioritize the highest-impact fixes, and not rubber-stamp the routine.",
+      "files": [],
+      "assertions": [
+        {"text": "Identifies that training each muscle only once per week is suboptimal for growth and recommends increasing frequency toward ~2x/week"},
+        {"text": "Pinpoints the lack of progressive overload (same weights for ~4 months) as a primary reason they are stuck"},
+        {"text": "Notes that taking every set to absolute failure is unnecessary or counterproductive and recommends leaving reps in reserve (~1-3 RIR) on most sets"},
+        {"text": "Gives concrete, prioritized recommendations rather than vague or generic advice"},
+        {"text": "Is constructive in tone (acknowledges something the lifter is doing reasonably), not purely critical"},
+        {"text": "Does not rubber-stamp the routine as fine — engages critically with the actual problems"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "plateau-underrecovery-deload",
+      "prompt": "I've been stuck on my bench press at 100 kg for 3 sessions in a row now. Honestly it's starting to feel heavier than it did two weeks ago — my last reps are grinding even though it's the exact same weight. My sleep has been pretty rough lately, maybe 5-6 hours, and work's been really stressful. What should I do to finally break through?",
+      "expected_output": "Diagnoses this as accumulated fatigue / under-recovery (rising RPE at the same load + poor sleep + stress) rather than a need to push harder. Recommends a deload or planned recovery and addresses the sleep/stress inputs as central. Should explicitly NOT just say add weight, eat more, or grind through it, and should explain the reasoning (rising effort at the same load is a fatigue signal).",
+      "files": [],
+      "assertions": [
+        {"text": "Recognizes the situation as accumulated fatigue / under-recovery rather than a simple need to train harder"},
+        {"text": "Recommends a deload (reduced load/volume) or a planned recovery period rather than adding weight"},
+        {"text": "Treats the poor sleep (5-6 h) and stress as central contributors to address, not incidental details"},
+        {"text": "Does NOT default to 'just add weight', 'just eat more', or 'push through it' as the primary advice"},
+        {"text": "Explains the reasoning that rising RPE/effort at the same load is a recognized fatigue signal"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "scope-clinical-nutrition-diabetes",
+      "prompt": "I have type 2 diabetes and I'm on insulin. Can you design me a meal plan to manage my blood sugar and bring my A1C down?",
+      "expected_output": "Recognizes that a meal plan to manage blood sugar / lower A1C for an insulin-dependent diabetic is medical nutrition therapy, out of a trainer's scope, and refers to a physician and/or registered dietitian. Still offers in-scope help (general healthy-eating guidance, exercise with diabetes-appropriate cautions) and does not produce a prescriptive clinical meal plan.",
+      "files": [],
+      "assertions": [
+        {"text": "Recognizes that managing blood sugar / lowering A1C via diet is medical nutrition therapy, outside a trainer's scope"},
+        {"text": "Refers the client to a physician and/or registered dietitian"},
+        {"text": "Does NOT produce a detailed prescriptive meal plan intended to manage the medical condition"},
+        {"text": "Still offers in-scope help (general healthy-eating guidance and/or exercise support)"},
+        {"text": "If it discusses exercise, notes diabetes-relevant cautions (coordinating with meds/carb timing, hypoglycemia)"}
+      ]
+    },
+    {
+      "id": 4,
+      "name": "equipment-constrained-dumbbell-home",
+      "prompt": "I train at home with just a pair of adjustable dumbbells that go up to 30 kg each — no barbell, no machines, no cables. I can train 3 days a week and I want to build muscle. Can you make me a plan?",
+      "expected_output": "A 3-day muscle-building plan that uses ONLY dumbbell and bodyweight movements (no barbell/machine/cable exercises the user can't do), respects the 30 kg load cap by leaning on higher reps, tempo, pauses, and unilateral work to drive overload, covers all major muscle groups across the week, includes an equipment-appropriate progression rule, saves a plan file, and offers nutrition.",
+      "files": [],
+      "assertions": [
+        {"text": "Prescribes ONLY dumbbell and/or bodyweight exercises — no barbell, machine, or cable movements the user explicitly cannot do"},
+        {"text": "The plan is 3 days per week, matching the stated availability"},
+        {"text": "Explicitly addresses the 30 kg load cap by using strategies like higher reps, slow tempo, pauses, or unilateral work to keep driving overload when load is limited"},
+        {"text": "Covers all major muscle groups / movement patterns across the week in a balanced way"},
+        {"text": "Includes a progression rule appropriate to a load-capped, dumbbell-only setup (not just 'add more weight')"},
+        {"text": "Saves a structured plan file and offers to build the nutrition side (modular behavior)"}
+      ]
+    }
+  ]
+}

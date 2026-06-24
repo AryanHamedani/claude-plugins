@@ -1,0 +1,31 @@
+{
+  "name": "AryanHamedani",
+  "owner": {
+    "name": "Aryan Hamedani",
+    "email": "aryn.hmd@gmail.com"
+  },
+  "metadata": {
+    "description": "Aryan Hamedani's marketplace of Claude Code plugins.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "senior-gym-trainer",
+      "source": "./plugins/senior-gym-trainer",
+      "description": "Act as a senior, evidence-based personal trainer and strength coach: customized workout programs, nutrition/meal plans, supplement and recovery guidance, program reviews, and plateau troubleshooting — with PAR-Q+ safety screening and scope-of-practice referrals.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Aryan Hamedani"
+      },
+      "keywords": [
+        "fitness",
+        "personal-trainer",
+        "strength-training",
+        "hypertrophy",
+        "nutrition",
+        "workout-plan",
+        "meal-plan"
+      ]
+    }
+  ]
+}

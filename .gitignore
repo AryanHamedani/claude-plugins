@@ -1,0 +1,10 @@
+# Dev/working artifacts — not part of the installable plugin
+senior-gym-trainer-workspace/
+.remember/
+
+# Packaged skill bundle (build artifact; rebuild with skill-creator's package_skill)
+*.skill
+
+# OS / editor noise
+.DS_Store
+*.swp
